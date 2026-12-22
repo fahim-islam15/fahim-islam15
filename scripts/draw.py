@@ -378,7 +378,7 @@ if __name__ == '__main__':
         stats = json.loads(os.environ['STATS']) if 'STATS' in os.environ else fetch()
         save(sys.argv[sys.argv.index('--live') + 1], {'datasheet': datasheet(stats), 'activity': activity(stats)})
     else:
-        save(ASSETS, {**CARDS, 'design-flow': design_flow(), 'milestones': milestones(),
+        save(ASSETS, {**CARDS, 'shift-register': design_flow(), 'milestones': milestones(),
                       'now-building': now_building(), 'footer': footer(),
                       'badge-linkedin': badge('LinkedIn', 'Fahim Islam'), 'badge-portfolio': badge('portfolio', 'fahim-ten-rho.vercel.app'),
                       'badge-dhaka': badge('based in', 'Dhaka, Bangladesh')})

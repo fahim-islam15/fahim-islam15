@@ -22,7 +22,7 @@ Third-year **Electrical & Electronic Engineering** student at **American Interna
 ### `> design flow`
 
 <p align="center">
-  <img src="./assets/design-flow.svg?v=4" width="100%" alt="Design flow as a working six-stage shift register with its timing diagram: spec with ASM charts, RTL in SystemVerilog, FPGA synthesis and timing, with a TangNano9K board planned, silicon with LibreLane on SKY130, analog with xschem, ngspice and Magic, embedded with ESP32 and KiCad">
+  <img src="./assets/shift-register.svg" width="100%" alt="Design flow as a working six-stage shift register with its timing diagram: spec with ASM charts, RTL in SystemVerilog, FPGA synthesis and timing, with a TangNano9K board planned, silicon with LibreLane on SKY130, analog with xschem, ngspice and Magic, embedded with ESP32 and KiCad">
 </p>
 
 ### `> featured builds`
