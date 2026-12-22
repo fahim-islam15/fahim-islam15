@@ -215,6 +215,15 @@ def footer():
             f'<path d="{a}" fill="none" stroke="{AQUA}" stroke-width="2.5">{wave("")}</path></svg>\n')
 
 
+def badge(k, v):
+    a, b = len(k) * 6.6 + 14, len(v) * 6.6 + 14
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{a + b:.0f}" height="20"><rect width="{a:.1f}" height="20" fill="{PANEL}"/>'
+            f'<rect x="{a:.1f}" width="{b:.1f}" height="20" fill="{TEAL}"/>'
+            + ''.join(f'<text x="{x:.1f}" y="14" font-size="11" fill="#fff" text-anchor="middle" textLength="{w - 14:.1f}" '
+                      f'font-family="Verdana,DejaVu Sans,sans-serif">{t}</text>' for x, w, t in ((a / 2, a, k), (a + b / 2, b, v)))
+            + '</svg>\n')
+
+
 # ---------------------------------------------------------------- live images
 def datasheet(stats):
     b = f'<rect width="1200" height="62" fill="{PANEL}"/><path d="M0 62H1200" stroke="{LINE}" stroke-width="2"/>'
@@ -326,4 +335,6 @@ if __name__ == '__main__':
         save(sys.argv[sys.argv.index('--live') + 1], {'datasheet': datasheet(stats), 'activity': activity(stats)})
     else:
         save(ASSETS, {**CARDS, 'design-flow': design_flow(), 'milestones': milestones(),
-                      'now-building': now_building(), 'footer': footer()})
+                      'now-building': now_building(), 'footer': footer(),
+                      'badge-linkedin': badge('LinkedIn', 'Fahim Islam'), 'badge-portfolio': badge('portfolio', '3D VLSI tour'),
+                      'badge-dhaka': badge('based in', 'Dhaka, Bangladesh')})

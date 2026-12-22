@@ -3,9 +3,9 @@
 </p>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/fahim-islam-7530b2200/"><img src="https://img.shields.io/badge/LinkedIn-Fahim_Islam-1a9aa8?style=flat-square&labelColor=0d2733" alt="LinkedIn"></a>
-  <a href="https://fahim-islam15.github.io/Portfolio/"><img src="https://img.shields.io/badge/portfolio-3D_VLSI_tour-1a9aa8?style=flat-square&labelColor=0d2733" alt="Portfolio"></a>
-  <img src="https://img.shields.io/badge/based_in-Dhaka,_Bangladesh-1a9aa8?style=flat-square&labelColor=0d2733" alt="Based in Dhaka, Bangladesh">
+  <a href="https://www.linkedin.com/in/fahim-islam-7530b2200/"><img src="./assets/badge-linkedin.svg" alt="LinkedIn"></a>
+  <a href="https://fahim-islam15.github.io/Portfolio/"><img src="./assets/badge-portfolio.svg" alt="Portfolio"></a>
+  <img src="./assets/badge-dhaka.svg" alt="Based in Dhaka, Bangladesh">
   <img src="https://komarev.com/ghpvc/?username=fahim-islam15&label=profile+views&color=1a9aa8&style=flat-square" alt="Profile views">
 </p>
 
