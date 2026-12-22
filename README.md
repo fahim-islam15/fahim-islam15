@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./banner.webp" width="100%" alt="Fahim Islam: digital IC, FPGA and RTL design">
+  <img src="./banner-ink.webp" width="100%" alt="Fahim Islam: digital IC, FPGA and RTL design">
 </p>
 
 <p align="center">
