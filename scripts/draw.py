@@ -337,5 +337,5 @@ if __name__ == '__main__':
     else:
         save(ASSETS, {**CARDS, 'design-flow': design_flow(), 'milestones': milestones(),
                       'now-building': now_building(), 'footer': footer(),
-                      'badge-linkedin': badge('LinkedIn', 'Fahim Islam'), 'badge-portfolio': badge('portfolio', '3D VLSI tour'),
+                      'badge-linkedin': badge('LinkedIn', 'Fahim Islam'), 'badge-portfolio': badge('portfolio', 'fahim-ten-rho.vercel.app'),
                       'badge-dhaka': badge('based in', 'Dhaka, Bangladesh')})
