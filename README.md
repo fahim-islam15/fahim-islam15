@@ -11,7 +11,7 @@
 
 ### `> about`
 
-Third-year **Electrical & Electronic Engineering** student at **American International University-Bangladesh (AIUB)**. I work on digital IC and FPGA design: an ASM chart first, then SystemVerilog with a clean split between FSM and datapath, then a board or a SKY130 layout. I work on the analog side too, drawing amplifiers and sensor front ends transistor by transistor.
+Third-year **Electrical & Electronic Engineering** student at **American International University-Bangladesh (AIUB)**. I work on digital IC and FPGA design: an ASM chart first, then SystemVerilog with a clean split between FSM and datapath, then the FPGA flow or a SKY130 layout. I work on the analog side too, drawing amplifiers and sensor front ends transistor by transistor.
 
 **What I build:** chips, games, displays, radios and radar. If it needs a clock, I'm interested.
 
@@ -22,7 +22,7 @@ Third-year **Electrical & Electronic Engineering** student at **American Interna
 ### `> design flow`
 
 <p align="center">
-  <img src="./assets/design-flow.svg?v=3" width="100%" alt="Design flow as a chain of flip-flops: spec with ASM charts, RTL in SystemVerilog, FPGA on TangNano9K, silicon with LibreLane on SKY130, analog with xschem, ngspice and Magic, embedded with ESP32 and KiCad">
+  <img src="./assets/design-flow.svg?v=4" width="100%" alt="Design flow as a working six-stage shift register with its timing diagram: spec with ASM charts, RTL in SystemVerilog, FPGA synthesis and timing, with a TangNano9K board planned, silicon with LibreLane on SKY130, analog with xschem, ngspice and Magic, embedded with ESP32 and KiCad">
 </p>
 
 ### `> featured builds`
@@ -52,7 +52,7 @@ Third-year **Electrical & Electronic Engineering** student at **American Interna
 
 | Project | What it is | Stack |
 |---|---|---|
-| **Pac-Man FPGA clone** | From-scratch arcade hardware for the Sipeed TangNano9K | SystemVerilog |
+| **Pac-Man FPGA clone** | From-scratch arcade hardware, planned for a Sipeed TangNano9K | SystemVerilog |
 | **Tic Tac Toe** | FPGA game with a PKG / FSM / DATAPATH / TOP structure | SystemVerilog |
 | **Radar detection pipeline** | FMCW, FFT and CFAR for aerial vehicle detection | DSP, FPGA |
 | **LoRa receiver** | SX127x-based LoRa RX on FPGA | SystemVerilog |

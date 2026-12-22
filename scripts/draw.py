@@ -131,36 +131,79 @@ CARDS = {
 }
 
 
-# ---------------------------------------------------------------- design flow: a pipeline of flip-flops
+# ---------------------------------------------------------------- design flow: a working shift register
 def design_flow():
+    """Six D flip-flops on one clock. D changes on the falling edge, every Q takes its D on the
+    rising edge plus a small clock-to-Q delay. All levels and waveforms come from the same data."""
     stages = [('SPEC', ['ASM charts', 'MATLAB', 'block diagram']),
               ('RTL', ['SystemVerilog', 'FSM + datapath', 'testbenches']),
-              ('FPGA', ['TangNano9K', 'synthesis', 'on-board test']),
+              ('FPGA', ['synthesis', 'timing reports', 'Tang Nano next']),
               ('SILICON', ['LibreLane', 'SKY130', 'GDSII']),
               ('ANALOG', ['xschem', 'ngspice', 'Magic, netgen']),
               ('EMBEDDED', ['ESP32', 'KiCad', 'TinyML'])]
-    b = mono(32, 38, '// one clock, six stages: from a chart on paper to hardware', 15, MUTED)
-    step, x0, y0, w, h = 192, 46, 66, 148, 176
-    b += f'<path d="M0 104H1200" stroke="{LINE}" stroke-width="3"/>'
-    b += (f'<path d="M0 104H1200" stroke="{GOLD}" stroke-width="3" stroke-dasharray="70 1130">'
-          f'<animate attributeName="stroke-dashoffset" from="70" to="-1130" dur="5s" repeatCount="indefinite"/></path>')
-    b += f'<path d="M0 282H1200" stroke="{LINE}" stroke-width="2"/>'
+    bits, period, t_cq = [1, 0, 0, 1, 1, 0, 1, 0, 0, 0], 1.2, 0.08
+    n = len(bits)
+    dur = n * period
+
+    def changes(level):
+        """[(cycle time, level)] without repeats, starting at 0."""
+        out = []
+        for t, v in level:
+            if not out or out[-1][1] != v:
+                out.append((t, v))
+        return out
+
+    clk = changes([(0, 0)] + [x for c in range(n) for x in ((c, 0), (c + .5, 1))])
+    d_in = changes([(c, bits[c]) for c in range(n)])
+    q = [changes([(0, bits[(-1 - k) % n])] + [(c + .5 + t_cq, bits[(c - k) % n]) for c in range(n)]) for k in range(6)]
+
+    def switch(attr, sig, low, high):
+        return (f'<animate attributeName="{attr}" calcMode="discrete" dur="{dur}s" repeatCount="indefinite" '
+                f'values="{";".join(str(high if v else low) for _, v in sig)}" '
+                f'keyTimes="{";".join(f"{t / n:.4f}" for t, _ in sig)}"/>')
+
+    def wire(d, sig, low=LINE, high=GOLD):
+        return (f'<path d="{d}" fill="none" stroke="{low}" stroke-width="2.5">'
+                + switch('stroke', sig, low, high) + switch('stroke-width', sig, 2.5, 4) + '</path>')
+
+    b = mono(32, 38, '// one clock, six flip-flops: every rising edge moves the data one stage', 15, MUTED)
+    step, x0, y0, w, h = 192, 46, 62, 148, 176
+    b += wire(f'M0 100H{x0}', d_in)
+    b += wire('M0 270H1200', clk, LINE, BRASS)
     for i, (name, items) in enumerate(stages):
         x = x0 + i * step
-        t = (x + w / 2 + 35) / 1200
-        b += f'<path d="M{x - 14} 282V218H{x}" fill="none" stroke="{LINE}" stroke-width="2"/><circle cx="{x - 14}" cy="282" r="4" fill="{BRASS}"/>'
-        b += (f'<rect x="{x}" y="{y0}" width="{w}" height="{h}" rx="4" fill="{PANEL}" stroke="{SOFT}" stroke-width="2">'
-              f'<animate attributeName="stroke" values="{BRASS};{BRASS};{WHITE};{BRASS};{BRASS}" '
-              f'keyTimes="0;{t - .05:.3f};{t:.3f};{min(t + .06, .999):.3f};1" dur="5s" repeatCount="indefinite"/></rect>')
-        b += mono(x + 9, 109, 'D', 15, MUTED) + mono(x + w - 18, 109, 'Q', 15, MUTED)
-        b += f'<path d="M{x} 209l13 9l-13 9" fill="none" stroke="{SOFT}" stroke-width="2"/>'
-        b += mono(x + w / 2, 110, name, 17, GOLD, 'middle', 700)
-        for j, s in enumerate(items):
-            b += text(x + w / 2, 146 + 25 * j, s, 16, WHITE if j == 0 else MUTED, 'middle')
-    b += mono(32, 306, 'CLK', 13, MUTED)
-    clk = 'M70 306' + 'v-10h16v10h16' * 34
-    b += f'<path d="{clk}" fill="none" stroke="{BRASS}" stroke-width="1.6"/>'
-    return frame(1200, 324, b)
+        d_sig = q[i - 1] if i else d_in
+        b += wire(f'M{x - 14} 270V214H{x}', clk, LINE, BRASS)
+        b += f'<circle cx="{x - 14}" cy="270" r="4" fill="{BRASS}"/>'
+        b += wire(f'M{x + w} 100H{x + step if i < 5 else 1200}', q[i])
+        b += (f'<rect x="{x}" y="{y0}" width="{w}" height="{h}" rx="4" fill="{PANEL}" stroke="{BRASS}" stroke-width="2">'
+              + switch('stroke', q[i], BRASS, SOFT) + '</rect>')
+        for lx, sym, sig in ((x + 9, 'D', d_sig), (x + w - 18, 'Q', q[i])):
+            b += (f'<text x="{lx}" y="105" font-size="15" font-family="{MONO}" font-weight="700" fill="{MUTED}">{sym}'
+                  + switch('fill', sig, MUTED, GOLD) + '</text>')
+        b += (f'<path d="M{x} 205l13 9l-13 9" fill="none" stroke="{SOFT}" stroke-width="2"/>')
+        b += mono(x + w / 2, 106, name, 17, GOLD, 'middle', 700)
+        for j, t in enumerate(items):
+            b += text(x + w / 2, 142 + 25 * j, t, 16, WHITE if j == 0 else MUTED, 'middle')
+        for v in (0, 1):                                 # the stored bit
+            b += (f'<text x="{x + w - 18}" y="{y0 + h - 12}" font-size="17" font-family="{MONO}" font-weight="700" '
+                  f'fill="{GOLD if v else MUTED}" opacity="0">{v}' + switch('opacity', q[i], 1 - v, v) + '</text>')
+
+    # timing diagram of the same signals
+    wx, ww, top, row = 132, 1036, 300, 25
+    px = lambda t: wx + t / n * ww
+    for c in range(n):
+        b += f'<path d="M{px(c + .5):.1f} {top - 6}V{top + 8 * row - 4}" stroke="{LINE}" stroke-dasharray="3 5"/>'
+    for r, (label, sig) in enumerate([('CLK', clk), ('D', d_in)] + [(s[0], q[i]) for i, s in enumerate(stages)]):
+        lo, hi = top + r * row + 15, top + r * row + 1
+        d = f'M{wx} {hi if sig[0][1] else lo}'
+        for t, v in sig[1:]:
+            d += f'H{px(t):.1f}V{hi if v else lo}'
+        b += mono(32, lo - 2, label + ('.Q' if r > 1 else ''), 13, MUTED)
+        b += f'<path d="{d}H{wx + ww}" fill="none" stroke="{BRASS if r == 0 else GOLD}" stroke-width="1.8"/>'
+    b += (f'<path d="M{wx} {top - 10}V{top + 8 * row}" stroke="{WHITE}" stroke-width="1.6"><animateTransform attributeName="transform" '
+          f'type="translate" from="0 0" to="{ww} 0" dur="{dur}s" repeatCount="indefinite"/></path>')
+    return frame(1200, 520, b)
 
 
 def milestones():
