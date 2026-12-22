@@ -20,7 +20,7 @@ USER = 'fahim-islam15'
 BG, PANEL, LINE, BRASS = '#10151f', '#1a2130', '#3a4256', '#8a7a55'
 GOLD, SOFT, MUTED, WHITE = '#cfb27c', '#e6dcc6', '#a5a8b0', '#f6f0e2'
 SANS = "'Segoe UI',Inter,Helvetica,Arial,sans-serif"
-SERIF = "Georgia,Cambria,'Times New Roman','DejaVu Serif',serif"
+SERIF = "Cambria,Georgia,'Times New Roman','DejaVu Serif',serif"
 MONO = "ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace"
 
 

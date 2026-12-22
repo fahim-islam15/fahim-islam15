@@ -3,9 +3,9 @@
 </p>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/fahim-islam-7530b2200/"><img src="./assets/badge-linkedin.svg?v=2" alt="LinkedIn"></a>
-  <a href="https://fahim-ten-rho.vercel.app/"><img src="./assets/badge-portfolio.svg?v=2" alt="Portfolio"></a>
-  <img src="./assets/badge-dhaka.svg?v=2" alt="Based in Dhaka, Bangladesh">
+  <a href="https://www.linkedin.com/in/fahim-islam-7530b2200/"><img src="./assets/badge-linkedin.svg?v=3" alt="LinkedIn"></a>
+  <a href="https://fahim-ten-rho.vercel.app/"><img src="./assets/badge-portfolio.svg?v=3" alt="Portfolio"></a>
+  <img src="./assets/badge-dhaka.svg?v=3" alt="Based in Dhaka, Bangladesh">
   <img src="https://komarev.com/ghpvc/?username=fahim-islam15&label=profile+views&color=8a7a55&style=flat-square" alt="Profile views">
 </p>
 
@@ -16,33 +16,33 @@ Third-year **Electrical & Electronic Engineering** student at **American Interna
 **What I build:** chips, games, displays, radios and radar. If it needs a clock, I'm interested.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/fahim-islam15/fahim-islam15/output/datasheet.svg?v=2" width="100%" alt="Datasheet: skills drawn as the pins of a chip, five focus areas and live GitHub readings">
+  <img src="https://raw.githubusercontent.com/fahim-islam15/fahim-islam15/output/datasheet.svg?v=3" width="100%" alt="Datasheet: skills drawn as the pins of a chip, five focus areas and live GitHub readings">
 </p>
 
 ### `> design flow`
 
 <p align="center">
-  <img src="./assets/design-flow.svg?v=2" width="100%" alt="Design flow as a chain of flip-flops: spec with ASM charts, RTL in SystemVerilog, FPGA on TangNano9K, silicon with LibreLane on SKY130, analog with xschem, ngspice and Magic, embedded with ESP32 and KiCad">
+  <img src="./assets/design-flow.svg?v=3" width="100%" alt="Design flow as a chain of flip-flops: spec with ASM charts, RTL in SystemVerilog, FPGA on TangNano9K, silicon with LibreLane on SKY130, analog with xschem, ngspice and Magic, embedded with ESP32 and KiCad">
 </p>
 
 ### `> featured builds`
 
 <table>
   <tr>
-    <td width="50%"><a href="https://github.com/fahim-islam15/ppg-sensor-ic-sky130"><img src="./assets/card-ppg.svg?v=2" width="100%" alt="PPG heartbeat sensor IC: analog front end on SKY130, from xschem to GDS"></a></td>
-    <td width="50%"><a href="https://github.com/siamEEE/tt-sky130-alu32bit"><img src="./assets/card-alu.svg?v=2" width="100%" alt="32-bit ALU submitted to the Tiny Tapeout SKY 26D shuttle, built with Juhaer Mahtab Siam"></a></td>
+    <td width="50%"><a href="https://github.com/fahim-islam15/ppg-sensor-ic-sky130"><img src="./assets/card-ppg.svg?v=3" width="100%" alt="PPG heartbeat sensor IC: analog front end on SKY130, from xschem to GDS"></a></td>
+    <td width="50%"><a href="https://github.com/siamEEE/tt-sky130-alu32bit"><img src="./assets/card-alu.svg?v=3" width="100%" alt="32-bit ALU submitted to the Tiny Tapeout SKY 26D shuttle, built with Juhaer Mahtab Siam"></a></td>
   </tr>
   <tr>
-    <td width="50%"><a href="https://github.com/fahim-islam15/Golomb_Rice-style"><img src="./assets/card-grc.svg?v=2" width="100%" alt="Golomb-Rice encoder, RTL to GDSII on SKY130"></a></td>
-    <td width="50%"><a href="https://github.com/fahim-islam15/VGA_Controller"><img src="./assets/card-vga.svg?v=2" width="100%" alt="VGA controller, 800x600 at 60 Hz, RTL to GDSII on SKY130"></a></td>
+    <td width="50%"><a href="https://github.com/fahim-islam15/Golomb_Rice-style"><img src="./assets/card-grc.svg?v=3" width="100%" alt="Golomb-Rice encoder, RTL to GDSII on SKY130"></a></td>
+    <td width="50%"><a href="https://github.com/fahim-islam15/VGA_Controller"><img src="./assets/card-vga.svg?v=3" width="100%" alt="VGA controller, 800x600 at 60 Hz, RTL to GDSII on SKY130"></a></td>
   </tr>
   <tr>
-    <td width="50%"><a href="https://github.com/fahim-islam15/3x3-Multipler"><img src="./assets/card-mul.svg?v=2" width="100%" alt="3x3 unsigned multiplier through the FPGA and ASIC flows"></a></td>
-    <td width="50%"><a href="https://github.com/fahim-islam15/tinycpu"><img src="./assets/card-tinycpu.svg?v=2" width="100%" alt="tinycpu: an 8-bit CPU visualizer on ESP32-C3 with a round LCD"></a></td>
+    <td width="50%"><a href="https://github.com/fahim-islam15/3x3-Multipler"><img src="./assets/card-mul.svg?v=3" width="100%" alt="3x3 unsigned multiplier through the FPGA and ASIC flows"></a></td>
+    <td width="50%"><a href="https://github.com/fahim-islam15/tinycpu"><img src="./assets/card-tinycpu.svg?v=3" width="100%" alt="tinycpu: an 8-bit CPU visualizer on ESP32-C3 with a round LCD"></a></td>
   </tr>
   <tr>
-    <td width="50%"><a href="https://github.com/fahim-islam15/esp32-flight-display"><img src="./assets/card-pfd.svg?v=2" width="100%" alt="Primary flight display on ESP32-C3 with a round LCD"></a></td>
-    <td width="50%"><a href="https://github.com/fahim-islam15/Leaf-DiseaseMonitor"><img src="./assets/card-leaf.svg?v=2" width="100%" alt="Leaf disease monitor with YOLOv8 and TinyML on ESP32-S3"></a></td>
+    <td width="50%"><a href="https://github.com/fahim-islam15/esp32-flight-display"><img src="./assets/card-pfd.svg?v=3" width="100%" alt="Primary flight display on ESP32-C3 with a round LCD"></a></td>
+    <td width="50%"><a href="https://github.com/fahim-islam15/Leaf-DiseaseMonitor"><img src="./assets/card-leaf.svg?v=3" width="100%" alt="Leaf disease monitor with YOLOv8 and TinyML on ESP32-S3"></a></td>
   </tr>
 </table>
 
@@ -70,23 +70,23 @@ Third-year **Electrical & Electronic Engineering** student at **American Interna
 ### `> milestones`
 
 <p align="center">
-  <img src="./assets/milestones.svg?v=2" width="100%" alt="Top 25 in the Microchip PolarFire FPGA Design Contest 2026 with Team HLS; 32-bit ALU submitted to Tiny Tapeout SKY 26D; five layouts taken to GDSII on SKY130">
+  <img src="./assets/milestones.svg?v=3" width="100%" alt="Top 25 in the Microchip PolarFire FPGA Design Contest 2026 with Team HLS; 32-bit ALU submitted to Tiny Tapeout SKY 26D; five layouts taken to GDSII on SKY130">
 </p>
 
 ### `> now building`
 
 <p align="center">
-  <a href="https://github.com/fahim-islam15/ppg-sensor-ic-sky130"><img src="./assets/now-building.svg?v=2" width="100%" alt="PPG heartbeat sensor, towards tapeout: schematics, simulation, layout and DRC done; netgen LVS, KLayout sign-off and post-layout simulation next"></a>
+  <a href="https://github.com/fahim-islam15/ppg-sensor-ic-sky130"><img src="./assets/now-building.svg?v=3" width="100%" alt="PPG heartbeat sensor, towards tapeout: schematics, simulation, layout and DRC done; netgen LVS, KLayout sign-off and post-layout simulation next"></a>
 </p>
 
 ### `> activity`
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/fahim-islam15/fahim-islam15/output/activity.svg?v=2" width="100%" alt="Contribution calendar of the last year, eaten by a snake">
+  <img src="https://raw.githubusercontent.com/fahim-islam15/fahim-islam15/output/activity.svg?v=3" width="100%" alt="Contribution calendar of the last year, eaten by a snake">
 </p>
 
-<p align="center">Open to working together on <b>FPGA, ASIC and DSP</b> projects.</p>
+<p align="center">Open to working together on <b>FPGA, ASIC and robotics</b> projects.</p>
 
-<img src="./assets/footer.svg?v=2" width="100%" alt="">
+<img src="./assets/footer.svg?v=3" width="100%" alt="">
 
 <sub>The images in this README are drawn by <a href="./scripts/draw.py">scripts/draw.py</a>. The datasheet and the activity calendar are redrawn every day by <a href="./.github/workflows/profile.yml">a GitHub Action</a>.</sub>
